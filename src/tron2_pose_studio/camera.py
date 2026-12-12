@@ -11,6 +11,15 @@ import cv2
 import numpy as np
 
 
+def _ssh_error(message: str, stderr: bytes | None) -> str:
+    """Keep the tail of the diagnostic, where SSH and Python report the cause."""
+    text = (stderr or b"").decode("utf-8", errors="replace")
+    summary = " ".join(text.split()).replace("```", "'''")
+    if len(summary) > 240:
+        summary = "…" + summary[-239:]
+    return f"{message} · {summary}" if summary else message
+
+
 def capture(host, config_path: Path):
     cfg = json.loads(config_path.read_text())
     source = cfg.get("capture", {})
@@ -55,11 +64,12 @@ def capture(host, config_path: Path):
             timeout=cfg_remote["timeout"] + 9,
         )
     except subprocess.TimeoutExpired as error:
-        raise TimeoutError("SSH timed out") from error
+        raise TimeoutError(_ssh_error("SSH timed out", error.stderr)) from error
     if result.returncode == 2:
-        raise TimeoutError("No synchronized sample")
+        raise TimeoutError(_ssh_error("未收到同步画面，请检查 ROS 图像与关节话题。", result.stderr))
     if result.returncode:
-        raise RuntimeError("Check SSH access, host key and ROS 2 environment.")
+        message = f"SSH exit {result.returncode}. Check SSH access, host key and ROS 2 environment."
+        raise RuntimeError(_ssh_error(message, result.stderr))
     record = json.loads(result.stdout)
     jpeg = base64.b64decode(record.pop("jpeg"), validate=True)
     frame = cv2.imdecode(np.frombuffer(jpeg, dtype=np.uint8), cv2.IMREAD_COLOR)

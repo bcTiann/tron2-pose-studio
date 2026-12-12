@@ -1,5 +1,7 @@
 # TRON2 Pose Studio for DACH TRON2A
 
+Ask your AI assistant to read [AGENTS.md](../AGENTS.md) and set up your TRON2 connection.
+
 This community tool targets the physical DACH TRON2A dual-arm platform with the standard grippers and a compatible controller WebSocket service. Version 0.1.0 was tested on one robot, including grippers, head yaw, a single wrist, OpenPI Prepare and return to park. Live camera capture remains unverified. The controls use Chinese labels with English joint names.
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), extract the source archive, and run the following command in the project root.

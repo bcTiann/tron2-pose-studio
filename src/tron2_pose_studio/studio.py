@@ -961,9 +961,9 @@ class Studio:
                 self.camera_image.image = rgb
                 self.camera_image.visible = True
                 self.camera_status.content = status
-        except TimeoutError:
+        except TimeoutError as error:
             if not self.stop.is_set():
-                self.camera_status.content = "头相机超时 · 未收到同步画面，请检查 ROS 图像与关节话题。"
+                self.camera_status.content = f"头相机超时\n\n```\n{error}\n```"
         except Exception as error:
             if not self.stop.is_set():
                 self.camera_status.content = show_error(error)

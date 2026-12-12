@@ -37,4 +37,4 @@ line-length = 110
 tron2-pose-studio = "tron2_pose_studio.cli:main"
 
 [tool.uv.build-backend]
-source-include = ["docs/**", "tests/**", "uv.lock", ".python-version"]
+source-include = ["AGENTS.md", "CLAUDE.md", "docs/**", "tests/**", "uv.lock", ".python-version"]

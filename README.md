@@ -1,12 +1,14 @@
 # TRON2 Pose Studio
 
+让 AI 助手帮你配置时，直接告诉它「请先阅读 [AGENTS.md](AGENTS.md)，帮我连接 TRON2。」
+
 为 LimX **DACH TRON2A 双臂夹爪版**制作的浏览器示教器。连接控制器后，实心模型跟随真机，蓝色模型显示你正在编辑的目标。支持左右臂 TCP 输入与拖拽、关节调节、头部、双夹爪、Prepare、停车、多段预设和头相机 TCP 标注。
 
 Independent browser teach pendant for DACH TRON2A hardware. [English quick start](docs/quickstart.en.md) · [接入与验收](docs/hardware.md) · [来源与许可](NOTICE.md)
 
 **v0.1.0 已在一台 DACH TRON2A 上完成控制验收。** 适配范围是 DACH_TRON2A、标准双夹爪和兼容的控制器 WebSocket 协议。其他 TRON2 机型、末端工具和固件组合未经验证。详见[验收记录与范围](docs/hardware.md#v010-验收记录)。
 
-![左右 TCP 标记、左臂 IK 蓝色目标与中英双语关节](docs/studio.png)
+![左右 TCP 标记、工具抓取点、左臂 IK 蓝色目标与中英双语关节](docs/studio.png)
 
 图中为断开设备时的姿态预览。连接真机后底图显示实际反馈。截图中的角度只用于说明界面。
 
