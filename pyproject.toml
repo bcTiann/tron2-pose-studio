@@ -1,0 +1,40 @@
+[build-system]
+requires = ["uv_build>=0.12.24,<0.14"]
+build-backend = "uv_build"
+
+[project]
+name = "tron2-pose-studio"
+version = "0.1.0"
+description = "Local browser teach pendant, pose editor and inverse kinematics for DACH TRON2A"
+authors = [{ name = "bcTiann" }]
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+dependencies = [
+    "daqp>=0.7.2,<0.8",
+    "mink>=1.1.0,<1.2",
+    "mujoco>=3.5.0,<3.6",
+    "numpy>=1.26.4,<2",
+    "scipy>=1.15.3,<2",
+    "viser>=1.1.1,<1.2",
+    "websocket-client>=1.9,<2",
+    "yourdfpy>=0.0.60,<0.1",
+]
+
+[project.optional-dependencies]
+camera = ["opencv-python-headless>=4.11,<4.12"]
+
+[project.urls]
+Repository = "https://github.com/bcTiann/tron2-pose-studio"
+Issues = "https://github.com/bcTiann/tron2-pose-studio/issues"
+Releases = "https://github.com/bcTiann/tron2-pose-studio/releases"
+
+[tool.ruff]
+line-length = 110
+
+[project.scripts]
+tron2-pose-studio = "tron2_pose_studio.cli:main"
+
+[tool.uv.build-backend]
+source-include = ["docs/**", "tests/**", "uv.lock", ".python-version"]
